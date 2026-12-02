@@ -343,3 +343,70 @@ python3 -m budget_app search --from 2024-03-01 --to 2024-03-31
 ```
 
 ![가져온 거래 확인 화면](vhs/screenshots/e05-3-check.png)
+
+## E06 잘못된 입력/파일 오류에서 스택트레이스 없이 오류 메시지와 해결 힌트를 출력하는가?
+
+E05 데이터에 이어 잘못된 입력, 파일 오류, 깨진 CSV 확인. 모두 `[오류]`와 `[힌트]`만 출력
+
+### 1. 잘못된 입력
+
+없는 날짜, 잘못된 타입, 음수 금액, 없는 id
+
+```bash
+python3 -m budget_app search --from 2024-13-01
+python3 -m budget_app search --type food
+python3 -m budget_app budget set --month 2024-01 --amount -5
+python3 -m budget_app update --id TX-999999 --amount 100
+```
+
+![잘못된 입력 오류 화면](vhs/screenshots/e06-1-input.png)
+
+### 2. 파일 오류
+
+없는 파일 가져오기, 이미 있는 파일로 내보내기
+
+```bash
+python3 -m budget_app import --from samples/nofile.csv
+python3 -m budget_app export --out export.csv --month 2024-01
+```
+
+![파일 오류 화면](vhs/screenshots/e06-2-file.png)
+
+### 3. 깨진 CSV
+
+깨진 행의 줄 번호와 이유를 모두 출력, 아무것도 저장하지 않음
+
+```bash
+cat samples/import_broken.csv
+python3 -m budget_app import --from samples/import_broken.csv
+```
+
+![깨진 CSV 오류 화면](vhs/screenshots/e06-3-broken-csv.png)
+
+## E07 오류 상황에서 종료 코드가 0이 아님을 확인할 수 있는가?
+
+E06에 이어 `echo $?`로 종료 코드 확인. 처리한 오류는 1, 잘못된 옵션은 2, 정상은 0
+
+### 1. 처리한 오류
+
+```bash
+python3 -m budget_app update --id TX-999999 --amount 100
+echo $?
+python3 -m budget_app import --from samples/import_broken.csv
+echo $?
+```
+
+![종료 코드 1 화면](vhs/screenshots/e07-1-exit1.png)
+
+### 2. 잘못된 옵션과 정상
+
+```bash
+python3 -m budget_app list --limit abc
+echo $?
+python3 -m budget_app lsit
+echo $?
+python3 -m budget_app list --limit 1
+echo $?
+```
+
+![종료 코드 2와 0 화면](vhs/screenshots/e07-2-exit2-0.png)
