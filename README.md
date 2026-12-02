@@ -116,11 +116,11 @@ date,type,category,amount,memo,tags
 
 ## E01 add/list/search/summary/export/import/update/delete가 요구사항대로 동작하는가?
 
-add, list, search, summary, export, import, update, delete를 차례로 실행한 화면입니다. 전체 녹화는 [`vhs/e01.mp4`](vhs/e01.mp4)에 있고, 녹화 대본은 [`vhs/e01.tape`](vhs/e01.tape)입니다.
+add, list, search, summary, export, import, update, delete를 차례로 실행
 
 ### 1. add
 
-세 번 실행해 거래 3건을 추가합니다. 입력값은 차례로 `2024-02-03 expense food 12000 점심 lunch`, `2024-02-10 expense transport 1500 버스`, `2024-02-25 income salary 3000000 2월 월급`입니다.
+세 번 실행해 거래 3건 추가
 
 ```bash
 python3 -m budget_app add
