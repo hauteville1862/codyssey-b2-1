@@ -268,3 +268,40 @@ python3 -m budget_app search --category etc
 ```
 
 ![거래를 옮긴 뒤 다시 삭제한 화면](vhs/screenshots/e03-3-move-remove.png)
+
+## E04 budget set이 저장되며, summary에서 예산 사용률/초과 여부가 출력되는가?
+
+E03 데이터에 이어 1월 예산 저장, 사용률과 초과 경고 확인
+
+### 1. budget set
+
+1월 예산 200000원 저장
+
+```bash
+python3 -m budget_app budget set --month 2024-01 --amount 200000
+cat data/budgets.jsonl
+```
+
+![budget set 실행 화면](vhs/screenshots/e04-1-set.png)
+
+### 2. 사용률
+
+지출 185000원, 예산 안이라 사용률만 출력
+
+```bash
+python3 -m budget_app summary --month 2024-01 --top 3
+```
+
+![summary 사용률 화면](vhs/screenshots/e04-2-usage.png)
+
+### 3. 초과
+
+예산을 150000원으로 바꿔 저장, 초과 경고 출력
+
+```bash
+python3 -m budget_app budget set --month 2024-01 --amount 150000
+cat data/budgets.jsonl
+python3 -m budget_app summary --month 2024-01 --top 3
+```
+
+![summary 초과 경고 화면](vhs/screenshots/e04-3-over.png)
