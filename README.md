@@ -305,3 +305,41 @@ python3 -m budget_app summary --month 2024-01 --top 3
 ```
 
 ![summary 초과 경고 화면](vhs/screenshots/e04-3-over.png)
+
+## E05 import/export가 명시된 CSV 스키마(UTF-8, 헤더, 컬럼)로 동작하는가?
+
+E04 데이터에 이어 1월 거래 내보내기, 3월 예제 CSV 가져오기 확인
+
+### 1. export
+
+헤더 `date,type,category,amount,memo,tags`와 UTF-8 인코딩 확인
+
+```bash
+python3 -m budget_app export --out export-2024-01.csv --month 2024-01
+cat export-2024-01.csv
+file --mime-encoding export-2024-01.csv
+```
+
+![export 실행 화면](vhs/screenshots/e05-1-export.png)
+
+### 2. import
+
+같은 스키마의 3월 예제 CSV 3건 가져오기
+
+```bash
+file --mime-encoding samples/import_2024-03.csv
+cat samples/import_2024-03.csv
+python3 -m budget_app import --from samples/import_2024-03.csv
+```
+
+![import 실행 화면](vhs/screenshots/e05-2-import.png)
+
+### 3. 확인
+
+따옴표 안 쉼표가 든 메모와 태그 여러 개가 그대로 저장됨
+
+```bash
+python3 -m budget_app search --from 2024-03-01 --to 2024-03-31
+```
+
+![가져온 거래 확인 화면](vhs/screenshots/e05-3-check.png)
