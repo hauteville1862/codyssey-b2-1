@@ -56,7 +56,7 @@
 ### 기획서 검토에서 에이전트가 제안해 승인받음
 
 **입력과 출력**
-- `--data-dir`은 하위 명령 앞에 쓴다. 예: `python3 -m budget_app --data-dir ./demo-data list`
+- `--data-dir`은 하위 명령 앞에 쓴다. 예: `python3 -m budget_app --data-dir ./my-data list`
 - `add`에서 잘못 입력하면 `[오류]`와 `[힌트]`를 출력하고 그 항목을 다시 묻는다.
 - `category add`와 `category remove`는 대화형으로 입력받는다. 미션 상세 4-1절의 옵션 허용 목록에 없기 때문이다.
 - 날짜는 `2024-01-05` 형식만 받는다. 파싱한 값을 다시 문자열로 바꿔 입력과 비교하므로 `2024-1-5`와 `2024-02-30`은 거부된다. 달도 같은 방식으로 검사한다.
@@ -97,7 +97,6 @@
 | `budget_app/decorators.py` | 예외 처리와 실행 로그 데코레이터. `app.log` 기록도 여기서 직접 한다 |
 | `tests/` | `test_models.py`, `test_repository.py`, `test_services.py`, `test_cli.py`. 모두 임시 폴더를 데이터 폴더로 사용 |
 | `samples/` | 시연용 CSV: 정상 파일과 깨진 행이 있는 파일 |
-| `docs/demo.md` | 시연 순서표 |
 | `README.md` | 실행 방법, 저장 파일 위치와 형식, 명령 예시, CSV 스키마 |
 
 **저장 파일:** `transactions.jsonl`, `categories.jsonl`, `budgets.jsonl`, `app.log`. 기본 폴더는 `./data`다.

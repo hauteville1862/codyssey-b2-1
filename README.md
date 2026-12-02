@@ -15,7 +15,7 @@ python3 -m budget_app search --help
 저장 폴더를 바꾸려면 명령 앞에 `--data-dir`을 씁니다.
 
 ```bash
-python3 -m budget_app --data-dir ./demo-data list
+python3 -m budget_app --data-dir ./my-data list
 ```
 
 테스트는 다음 명령으로 실행합니다.
