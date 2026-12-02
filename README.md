@@ -114,7 +114,7 @@ date,type,category,amount,memo,tags
 
 예제 파일은 `samples/`에 있습니다. `import_ok.csv`는 정상 파일이고, `import_broken.csv`는 깨진 행이 섞인 파일입니다.
 
-## B2-1-E01 add/list/search/summary/export/import/update/delete가 요구사항대로 동작하는가?
+## E01 add/list/search/summary/export/import/update/delete가 요구사항대로 동작하는가?
 
 add, list, search, summary, export, import, update, delete를 차례로 실행한 화면입니다. 전체 녹화는 [`vhs/e01.mp4`](vhs/e01.mp4)에 있고, 녹화 대본은 [`vhs/e01.tape`](vhs/e01.tape)입니다.
 
