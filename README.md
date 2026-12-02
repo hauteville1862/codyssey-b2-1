@@ -120,32 +120,71 @@ add, list, search, summary, export, import, update, delete를 차례로 실행�
 
 ### 1. add
 
+세 번 실행해 거래 3건을 추가합니다. 입력값은 차례로 `2024-02-03 expense food 12000 점심 lunch`, `2024-02-10 expense transport 1500 버스`, `2024-02-25 income salary 3000000 2월 월급`입니다.
+
+```bash
+python3 -m budget_app add
+```
+
 ![add 실행 화면](vhs/screenshots/e01-1-add.png)
 
 ### 2. list
+
+```bash
+python3 -m budget_app list
+```
 
 ![list 실행 화면](vhs/screenshots/e01-2-list.png)
 
 ### 3. search
 
+```bash
+python3 -m budget_app search --from 2024-02-01 --to 2024-02-15
+python3 -m budget_app search --category food --type expense
+python3 -m budget_app search --q 월급
+python3 -m budget_app search --tag lunch
+```
+
 ![search 실행 화면](vhs/screenshots/e01-3-search.png)
 
 ### 4. summary
+
+```bash
+python3 -m budget_app summary --month 2024-02 --top 3
+```
 
 ![summary 실행 화면](vhs/screenshots/e01-4-summary.png)
 
 ### 5. export
 
+```bash
+python3 -m budget_app export --out export.csv --month 2024-02
+cat export.csv
+```
+
 ![export 실행 화면](vhs/screenshots/e01-5-export.png)
 
 ### 6. import
+
+```bash
+cat samples/import_ok.csv
+python3 -m budget_app import --from samples/import_ok.csv
+```
 
 ![import 실행 화면](vhs/screenshots/e01-6-import.png)
 
 ### 7. update
 
+```bash
+python3 -m budget_app update --id TX-000001 --amount 15000 --memo "저녁"
+```
+
 ![update 실행 화면](vhs/screenshots/e01-7-update.png)
 
 ### 8. delete
+
+```bash
+python3 -m budget_app delete --id TX-000002
+```
 
 ![delete 실행 화면](vhs/screenshots/e01-8-delete.png)
