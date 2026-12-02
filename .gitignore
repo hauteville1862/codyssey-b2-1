@@ -3,3 +3,6 @@ reference-repos/
 data/
 __pycache__/
 export*.csv
+/AGENTS.md
+/PLAN.md
+/CLAUDE.md
