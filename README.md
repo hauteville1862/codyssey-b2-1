@@ -188,3 +188,47 @@ python3 -m budget_app delete --id TX-000002
 ```
 
 ![delete 실행 화면](vhs/screenshots/e01-8-delete.png)
+
+## E02 시연 화면
+
+E01 시연이 끝난 데이터에 이어서, 거래·카테고리·예산을 저장하고 프로그램을 다시 실행해도 남아 있는지 확인한 화면입니다. 명령 하나가 끝날 때마다 프로그램이 종료되므로, 다음 명령은 새로 실행된 프로그램이 저장 파일에서 데이터를 다시 읽습니다. 전체 녹화는 [`vhs/e02.mp4`](vhs/e02.mp4)에 있고, 녹화 대본은 [`vhs/e02.tape`](vhs/e02.tape)입니다.
+
+### 1. 저장
+
+카테고리 `hobby`를 만들고, 그 카테고리로 거래 1건(`2024-02-03 expense hobby 30000 보드게임`)을 추가한 뒤 2월 예산을 저장합니다.
+
+```bash
+python3 -m budget_app category add
+python3 -m budget_app add
+python3 -m budget_app budget set --month 2024-02 --amount 500000
+```
+
+![저장 화면](vhs/screenshots/e02-1-save.png)
+
+### 2. 저장 파일
+
+`data/`에 JSONL 파일 3개와 실행 기록 `app.log`가 있습니다. 거래 파일에는 E01 거래와 새 거래 TX-000008이 함께 들어 있습니다.
+
+```bash
+ls data/
+cat data/transactions.jsonl
+```
+
+![거래 저장 파일 화면](vhs/screenshots/e02-2-files.png)
+
+```bash
+cat data/categories.jsonl
+cat data/budgets.jsonl
+```
+
+![카테고리와 예산 저장 파일 화면](vhs/screenshots/e02-3-files.png)
+
+### 3. 재실행
+
+```bash
+python3 -m budget_app list
+python3 -m budget_app category list
+python3 -m budget_app summary --month 2024-02 --top 3
+```
+
+![재실행 화면](vhs/screenshots/e02-4-rerun.png)
