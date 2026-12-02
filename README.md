@@ -232,3 +232,39 @@ python3 -m budget_app summary --month 2024-02 --top 3
 ```
 
 ![재실행 화면](vhs/screenshots/e02-4-rerun.png)
+
+## E03 category add/list/remove가 정상 동작하는가? (삭제 시 사용 중인 카테고리 처리 포함)
+
+E02 데이터에 이어 카테고리 추가, 목록, 삭제 확인. 사용 중인 카테고리는 삭제 차단
+
+### 1. add, list
+
+```bash
+python3 -m budget_app category list
+python3 -m budget_app category add
+python3 -m budget_app category list
+```
+
+![category add, list 실행 화면](vhs/screenshots/e03-1-add-list.png)
+
+### 2. remove
+
+쓰지 않는 `cafe`는 삭제, 거래가 쓰고 있는 `hobby`는 차단
+
+```bash
+python3 -m budget_app category remove
+python3 -m budget_app category remove
+```
+
+![category remove 실행 화면](vhs/screenshots/e03-2-remove.png)
+
+### 3. 거래를 옮긴 뒤 다시 삭제
+
+```bash
+python3 -m budget_app update --id TX-000008 --category etc
+python3 -m budget_app category remove
+python3 -m budget_app category list
+python3 -m budget_app search --category etc
+```
+
+![거래를 옮긴 뒤 다시 삭제한 화면](vhs/screenshots/e03-3-move-remove.png)
