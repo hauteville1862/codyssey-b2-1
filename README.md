@@ -114,7 +114,7 @@ date,type,category,amount,memo,tags
 
 예제 파일은 `samples/`에 있습니다. `import_ok.csv`는 정상 파일이고, `import_broken.csv`는 깨진 행이 섞인 파일입니다.
 
-## E01 시연 화면
+## B2-1-E01 add/list/search/summary/export/import/update/delete가 요구사항대로 동작하는가?
 
 add, list, search, summary, export, import, update, delete를 차례로 실행한 화면입니다. 전체 녹화는 [`vhs/e01.mp4`](vhs/e01.mp4)에 있고, 녹화 대본은 [`vhs/e01.tape`](vhs/e01.tape)입니다.
 
@@ -189,7 +189,7 @@ python3 -m budget_app delete --id TX-000002
 
 ![delete 실행 화면](vhs/screenshots/e01-8-delete.png)
 
-## E02 시연 화면
+## B2-1-E02 프로그램 재실행 후에도 거래/카테고리/예산 데이터가 유지되는가? (저장 파일 3개 이상)
 
 E01 시연이 끝난 데이터에 이어서, 거래·카테고리·예산을 저장하고 프로그램을 다시 실행해도 남아 있는지 확인한 화면입니다. 명령 하나가 끝날 때마다 프로그램이 종료되므로, 다음 명령은 새로 실행된 프로그램이 저장 파일에서 데이터를 다시 읽습니다. 전체 녹화는 [`vhs/e02.mp4`](vhs/e02.mp4)에 있고, 녹화 대본은 [`vhs/e02.tape`](vhs/e02.tape)입니다.
 
