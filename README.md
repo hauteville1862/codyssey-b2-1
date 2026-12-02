@@ -113,3 +113,39 @@ date,type,category,amount,memo,tags
 ```
 
 예제 파일은 `samples/`에 있습니다. `import_ok.csv`는 정상 파일이고, `import_broken.csv`는 깨진 행이 섞인 파일입니다.
+
+## E01 시연 화면
+
+add, list, search, summary, export, import, update, delete를 차례로 실행한 화면입니다. 전체 녹화는 [`vhs/e01.mp4`](vhs/e01.mp4)에 있고, 녹화 대본은 [`vhs/e01.tape`](vhs/e01.tape)입니다.
+
+### 1. add
+
+![add 실행 화면](vhs/screenshots/e01-1-add.png)
+
+### 2. list
+
+![list 실행 화면](vhs/screenshots/e01-2-list.png)
+
+### 3. search
+
+![search 실행 화면](vhs/screenshots/e01-3-search.png)
+
+### 4. summary
+
+![summary 실행 화면](vhs/screenshots/e01-4-summary.png)
+
+### 5. export
+
+![export 실행 화면](vhs/screenshots/e01-5-export.png)
+
+### 6. import
+
+![import 실행 화면](vhs/screenshots/e01-6-import.png)
+
+### 7. update
+
+![update 실행 화면](vhs/screenshots/e01-7-update.png)
+
+### 8. delete
+
+![delete 실행 화면](vhs/screenshots/e01-8-delete.png)
