@@ -8,7 +8,13 @@ Python 3.10 이상이 필요합니다. 표준 라이브러리만 쓰므로 설�
 
 ```bash
 python3 --version
+```
+
+```bash
 python3 -m budget_app --help
+```
+
+```bash
 python3 -m budget_app search --help
 ```
 
@@ -39,32 +45,69 @@ python3 -m unittest discover -s tests -v
 
 아래 명령은 위에서부터 순서대로 실행할 수 있습니다. 대화형 명령은 질문에 값을 입력합니다.
 
+거래 추가 (대화형)
+
 ```bash
-# 거래 추가 (대화형)
 python3 -m budget_app add
+```
 
-# 최신순 목록
+최신순 목록
+
+```bash
 python3 -m budget_app list --limit 5
+```
 
-# 조건 검색 (모든 옵션은 선택)
+조건 검색 (모든 옵션은 선택)
+
+```bash
 python3 -m budget_app search --from 2024-01-01 --to 2024-01-31 --category food --type expense --q 점심 --tag meal --limit 10
+```
 
-# 월 예산 저장과 월별 요약
+월 예산 저장과 월별 요약
+
+```bash
 python3 -m budget_app budget set --month 2024-01 --amount 500000
+```
+
+```bash
 python3 -m budget_app summary --month 2024-01 --top 3
+```
 
-# 카테고리 관리 (add와 remove는 대화형)
+카테고리 관리 (add와 remove는 대화형)
+
+```bash
 python3 -m budget_app category list
+```
+
+```bash
 python3 -m budget_app category add
+```
+
+```bash
 python3 -m budget_app category remove
+```
 
-# 거래 수정과 삭제
+거래 수정과 삭제
+
+```bash
 python3 -m budget_app update --id TX-000001 --amount 20000 --memo "저녁"
-python3 -m budget_app delete --id TX-000001
+```
 
-# CSV 가져오기와 내보내기
+```bash
+python3 -m budget_app delete --id TX-000001
+```
+
+CSV 가져오기와 내보내기
+
+```bash
 python3 -m budget_app import --from samples/import_ok.csv
+```
+
+```bash
 python3 -m budget_app export --out export.csv --month 2024-01
+```
+
+```bash
 python3 -m budget_app export --out export-period.csv --from 2024-01-01 --to 2024-01-31
 ```
 
@@ -140,8 +183,17 @@ python3 -m budget_app list
 
 ```bash
 python3 -m budget_app search --from 2024-02-01 --to 2024-02-15
+```
+
+```bash
 python3 -m budget_app search --category food --type expense
+```
+
+```bash
 python3 -m budget_app search --q 월급
+```
+
+```bash
 python3 -m budget_app search --tag lunch
 ```
 
@@ -159,6 +211,9 @@ python3 -m budget_app summary --month 2024-02 --top 3
 
 ```bash
 python3 -m budget_app export --out export.csv --month 2024-02
+```
+
+```bash
 cat export.csv
 ```
 
@@ -168,6 +223,9 @@ cat export.csv
 
 ```bash
 cat samples/import_ok.csv
+```
+
+```bash
 python3 -m budget_app import --from samples/import_ok.csv
 ```
 
@@ -199,7 +257,13 @@ E01 데이터에 이어 거래, 카테고리, 예산을 저장한 뒤 다시 실
 
 ```bash
 python3 -m budget_app category add
+```
+
+```bash
 python3 -m budget_app add
+```
+
+```bash
 python3 -m budget_app budget set --month 2024-02 --amount 500000
 ```
 
@@ -211,6 +275,9 @@ python3 -m budget_app budget set --month 2024-02 --amount 500000
 
 ```bash
 ls data/
+```
+
+```bash
 cat data/transactions.jsonl
 ```
 
@@ -218,6 +285,9 @@ cat data/transactions.jsonl
 
 ```bash
 cat data/categories.jsonl
+```
+
+```bash
 cat data/budgets.jsonl
 ```
 
@@ -227,7 +297,13 @@ cat data/budgets.jsonl
 
 ```bash
 python3 -m budget_app list
+```
+
+```bash
 python3 -m budget_app category list
+```
+
+```bash
 python3 -m budget_app summary --month 2024-02 --top 3
 ```
 
@@ -241,7 +317,13 @@ E02 데이터에 이어 카테고리 추가, 목록, 삭제 확인. 사용 중�
 
 ```bash
 python3 -m budget_app category list
+```
+
+```bash
 python3 -m budget_app category add
+```
+
+```bash
 python3 -m budget_app category list
 ```
 
@@ -253,6 +335,9 @@ python3 -m budget_app category list
 
 ```bash
 python3 -m budget_app category remove
+```
+
+```bash
 python3 -m budget_app category remove
 ```
 
@@ -262,8 +347,17 @@ python3 -m budget_app category remove
 
 ```bash
 python3 -m budget_app update --id TX-000008 --category etc
+```
+
+```bash
 python3 -m budget_app category remove
+```
+
+```bash
 python3 -m budget_app category list
+```
+
+```bash
 python3 -m budget_app search --category etc
 ```
 
@@ -279,6 +373,9 @@ E03 데이터에 이어 1월 예산 저장, 사용률과 초과 경고 확인
 
 ```bash
 python3 -m budget_app budget set --month 2024-01 --amount 200000
+```
+
+```bash
 cat data/budgets.jsonl
 ```
 
@@ -300,7 +397,13 @@ python3 -m budget_app summary --month 2024-01 --top 3
 
 ```bash
 python3 -m budget_app budget set --month 2024-01 --amount 150000
+```
+
+```bash
 cat data/budgets.jsonl
+```
+
+```bash
 python3 -m budget_app summary --month 2024-01 --top 3
 ```
 
@@ -316,7 +419,13 @@ E04 데이터에 이어 1월 거래 내보내기, 3월 예제 CSV 가져오기 �
 
 ```bash
 python3 -m budget_app export --out export-2024-01.csv --month 2024-01
+```
+
+```bash
 cat export-2024-01.csv
+```
+
+```bash
 file --mime-encoding export-2024-01.csv
 ```
 
@@ -328,7 +437,13 @@ file --mime-encoding export-2024-01.csv
 
 ```bash
 file --mime-encoding samples/import_2024-03.csv
+```
+
+```bash
 cat samples/import_2024-03.csv
+```
+
+```bash
 python3 -m budget_app import --from samples/import_2024-03.csv
 ```
 
@@ -354,8 +469,17 @@ E05 데이터에 이어 잘못된 입력, 파일 오류, 깨진 CSV 확인. 모�
 
 ```bash
 python3 -m budget_app search --from 2024-13-01
+```
+
+```bash
 python3 -m budget_app search --type food
+```
+
+```bash
 python3 -m budget_app budget set --month 2024-01 --amount -5
+```
+
+```bash
 python3 -m budget_app update --id TX-999999 --amount 100
 ```
 
@@ -367,6 +491,9 @@ python3 -m budget_app update --id TX-999999 --amount 100
 
 ```bash
 python3 -m budget_app import --from samples/nofile.csv
+```
+
+```bash
 python3 -m budget_app export --out export.csv --month 2024-01
 ```
 
@@ -378,6 +505,9 @@ python3 -m budget_app export --out export.csv --month 2024-01
 
 ```bash
 cat samples/import_broken.csv
+```
+
+```bash
 python3 -m budget_app import --from samples/import_broken.csv
 ```
 
@@ -391,8 +521,17 @@ E06에 이어 `echo $?`로 종료 코드 확인. 처리한 오류는 1, 잘못�
 
 ```bash
 python3 -m budget_app update --id TX-999999 --amount 100
+```
+
+```bash
 echo $?
+```
+
+```bash
 python3 -m budget_app import --from samples/import_broken.csv
+```
+
+```bash
 echo $?
 ```
 
@@ -402,10 +541,25 @@ echo $?
 
 ```bash
 python3 -m budget_app list --limit abc
+```
+
+```bash
 echo $?
+```
+
+```bash
 python3 -m budget_app lsit
+```
+
+```bash
 echo $?
+```
+
+```bash
 python3 -m budget_app list --limit 1
+```
+
+```bash
 echo $?
 ```
 
