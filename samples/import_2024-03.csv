@@ -1,0 +1,4 @@
+date,type,category,amount,memo,tags
+2024-03-02,expense,food,8000,"커피, 빵","cafe,snack"
+2024-03-05,expense,transport,1500,버스,
+2024-03-25,income,salary,3000000,3월 월급,
