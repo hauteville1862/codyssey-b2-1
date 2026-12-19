@@ -2,6 +2,8 @@
 reference-repos/
 data/
 __pycache__/
+.venv/
+.mypy_cache/
 export*.csv
 /AGENTS.md
 /PLAN.md
