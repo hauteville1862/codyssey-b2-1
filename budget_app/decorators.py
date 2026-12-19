@@ -1,5 +1,6 @@
 import argparse
 import sys
+import time
 from datetime import datetime
 from functools import wraps
 from typing import Callable
@@ -41,16 +42,30 @@ def handle_errors(func: Handler) -> Handler:
 
 
 def _write_log(args: argparse.Namespace, result: str) -> None:
-    """시각, 명령, 결과만 남긴다. 기록에 실패해도 명령은 계속 진행한다."""
+    """시각, 명령, 결과, 실행 시간만 남긴다. 기록에 실패해도 명령은 계속 진행한다."""
     command = args.command
     if hasattr(args, "action"):
         command = f"{command} {args.action}"
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     try:
         with (args.data_dir / "app.log").open("a", encoding="utf-8") as file:
-            file.write(f"{timestamp} {command} {result}\n")
+            file.write(f"{timestamp} {command} {result} {args.elapsed:.3f}초\n")
     except OSError:
         pass
+
+
+def measure_time(func: Handler) -> Handler:
+    """명령의 실행 시간(초)을 재어 args.elapsed에 담는다. log_execution이 기록한다."""
+
+    @wraps(func)
+    def wrapper(args: argparse.Namespace) -> int:
+        start = time.perf_counter()
+        try:
+            return func(args)
+        finally:
+            args.elapsed = time.perf_counter() - start
+
+    return wrapper
 
 
 def log_execution(func: Handler) -> Handler:

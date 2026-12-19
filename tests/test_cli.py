@@ -481,12 +481,12 @@ class ExecutionLogTest(AppTestCase):
         path = self.data_dir / "app.log"
         return path.read_text(encoding="utf-8").splitlines()
 
-    def test_success_is_recorded_with_time_and_command(self) -> None:
+    def test_success_is_recorded_with_time_command_and_elapsed(self) -> None:
         self.run_in_data_dir("category", "list")
 
         self.assertRegex(
             self.log_lines()[0],
-            r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} category list 성공$",
+            r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} category list 성공 \d+\.\d{3}초$",
         )
 
     def test_failure_is_recorded_and_error_still_reaches_user(self) -> None:
@@ -494,14 +494,14 @@ class ExecutionLogTest(AppTestCase):
 
         self.assertEqual(result.returncode, 1)
         self.assertIn("없는 데이터", result.stderr)
-        self.assertRegex(self.log_lines()[0], r" delete 실패$")
+        self.assertRegex(self.log_lines()[0], r" delete 실패 \d+\.\d{3}초$")
 
     def test_interrupted_input_is_recorded_as_failure(self) -> None:
         result = self.run_in_data_dir("add", stdin="2024-01-15\n")
 
         self.assertEqual(result.returncode, 1)
         self.assertNotIn("Traceback", result.stderr)
-        self.assertRegex(self.log_lines()[0], r" add 실패$")
+        self.assertRegex(self.log_lines()[0], r" add 실패 \d+\.\d{3}초$")
 
     def test_each_run_adds_one_line(self) -> None:
         self.run_in_data_dir("category", "list")
@@ -515,7 +515,7 @@ class ExecutionLogTest(AppTestCase):
         )
 
         log_text = "\n".join(self.log_lines())
-        self.assertRegex(log_text, r" add 성공$")
+        self.assertRegex(log_text, r" add 성공 \d+\.\d{3}초$")
         self.assertNotIn("987654", log_text)
         self.assertNotIn("비밀메모", log_text)
 
